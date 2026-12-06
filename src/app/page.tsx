@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Recycle, Search, MessageSquare, Factory, Truck, BarChart3, Lock, MapPin, Package } from 'lucide-react'
+import { ArrowRight, Recycle, Search, MessageSquare, Factory, Truck, BarChart3, MapPin, Package } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import AdBannerSlot from '@/components/ads/AdBannerSlot'
@@ -101,11 +101,11 @@ export default async function HomePage() {
               <div className="text-center mb-10">
                 <span className="inline-block text-primary-600 font-semibold text-sm tracking-wide uppercase mb-3">Aktuelni oglasi</span>
                 <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Najnoviji oglasi na platformi</h2>
-                <p className="mt-3 text-gray-500 max-w-xl mx-auto">Registrujte se da biste videli sve detalje i stupili u kontakt sa korisnicima.</p>
+                <p className="mt-3 text-gray-500 max-w-xl mx-auto">Pregledajte oglase slobodno — registracija je potrebna samo za kontakt i postavljanje oglasa.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {listings.map(listing => (
-                  <Link key={listing.id} href="/prijava" className="group relative bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-all">
+                  <Link key={listing.id} href={`/oglasi/${listing.id}`} className="group bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md hover:-translate-y-1 transition-all">
                     <div className="p-5">
                       <div className="flex items-start justify-between gap-2 mb-3">
                         <span className="px-2.5 py-1 bg-primary-50 text-primary-700 rounded-lg text-xs font-semibold">
@@ -132,21 +132,12 @@ export default async function HomePage() {
                         )}
                       </div>
                     </div>
-                    {/* Lock overlay */}
-                    <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl">
-                      <div className="flex flex-col items-center gap-2 text-center px-4">
-                        <div className="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center">
-                          <Lock size={18} className="text-white" />
-                        </div>
-                        <span className="text-sm font-semibold text-gray-900">Prijavite se da vidite detalje</span>
-                      </div>
-                    </div>
                   </Link>
                 ))}
               </div>
               <div className="text-center mt-8">
-                <Link href="/prijava" className="inline-flex items-center gap-2 bg-primary-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-700 transition-all shadow-sm hover:-translate-y-0.5">
-                  Prijavite se da vidite sve oglase <ArrowRight size={18} />
+                <Link href="/oglasi" className="inline-flex items-center gap-2 bg-primary-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-700 transition-all shadow-sm hover:-translate-y-0.5">
+                  Pogledaj sve oglase <ArrowRight size={18} />
                 </Link>
               </div>
             </div>

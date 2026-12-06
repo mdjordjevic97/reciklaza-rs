@@ -181,10 +181,17 @@ export default function ListingDetailPage() {
                 </Link>
 
                 {!isOwner && (
-                  <Button className="w-full mt-4" size="lg" onClick={handleStartConversation}>
-                    <MessageSquare size={18} />
-                    Pošalji poruku
-                  </Button>
+                  session ? (
+                    <Button className="w-full mt-4" size="lg" onClick={handleStartConversation}>
+                      <MessageSquare size={18} />
+                      Pošalji poruku
+                    </Button>
+                  ) : (
+                    <Link href="/prijava" className="mt-4 flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-600 hover:bg-primary-50 hover:border-primary-200 hover:text-primary-700 transition-colors">
+                      <MessageSquare size={16} />
+                      Prijavite se da kontaktirate prodavca
+                    </Link>
+                  )
                 )}
               </Card>
             </div>
