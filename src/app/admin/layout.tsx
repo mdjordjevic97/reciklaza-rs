@@ -33,7 +33,35 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <>
       <Navbar />
+
+      {/* Mobile nav — horizontal scroll strip */}
+      <div className="lg:hidden bg-gray-900 border-b border-gray-800 overflow-x-auto">
+        <nav className="flex items-center gap-0.5 px-2 py-1.5 min-w-max">
+          {adminLinks.map(({ href, label, icon: Icon, hasBadge }) => (
+            <Link
+              key={href}
+              href={href}
+              className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                pathname === href ? 'bg-primary-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+              }`}
+            >
+              <Icon size={14} />
+              {label}
+              {hasBadge && unreadCount > 0 && (
+                <span className="px-1.5 py-0.5 bg-red-500 text-white text-[10px] font-bold rounded-full leading-none">
+                  {unreadCount}
+                </span>
+              )}
+            </Link>
+          ))}
+          <Link href="/oglasi" className="flex items-center gap-1 px-3 py-1.5 text-xs text-gray-500 hover:text-gray-300 whitespace-nowrap ml-1 border-l border-gray-700">
+            <ChevronLeft size={12} /> Sajt
+          </Link>
+        </nav>
+      </div>
+
       <div className="flex-1 flex">
+        {/* Desktop sidebar */}
         <aside className="w-56 bg-gray-900 text-gray-300 shrink-0 hidden lg:block">
           <div className="p-4 border-b border-gray-800">
             <div className="flex items-center gap-2 text-white font-bold">
@@ -66,7 +94,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </Link>
           </div>
         </aside>
-        <main className="flex-1 bg-gray-50 p-6 lg:p-8 overflow-auto">
+        <main className="flex-1 bg-gray-50 p-4 lg:p-8 overflow-auto">
           {children}
         </main>
       </div>

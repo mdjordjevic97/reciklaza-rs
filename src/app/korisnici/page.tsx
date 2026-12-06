@@ -3,13 +3,12 @@
 import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Search, SlidersHorizontal, X, Factory, Truck, MapPin, ShieldCheck, Users } from 'lucide-react'
+import { Search, X, Factory, Truck, MapPin, ShieldCheck, Users } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Avatar from '@/components/ui/Avatar'
 import Badge from '@/components/ui/Badge'
 import Spinner from '@/components/ui/Spinner'
-import { serbianCities } from '@/lib/constants/serbian-cities'
 import { wasteCategories, getCategoryLabel } from '@/lib/constants/waste-categories'
 
 function UserCard({ user }: { user: any }) {
@@ -62,12 +61,16 @@ function UsersContent() {
   const [pages, setPages] = useState(1)
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState(searchParams.get('search') || '')
-  const [showFilters, setShowFilters] = useState(false)
+  const [availableCities, setAvailableCities] = useState<string[]>([])
 
   const page = parseInt(searchParams.get('page') || '1')
   const city = searchParams.get('city') || ''
   const userType = searchParams.get('userType') || ''
   const wasteCategory = searchParams.get('wasteCategory') || ''
+
+  useEffect(() => {
+    fetch('/api/meta/cities').then(r => r.json()).then(setAvailableCities).catch(() => {})
+  }, [])
 
   useEffect(() => {
     setLoading(true)
@@ -91,49 +94,60 @@ function UsersContent() {
   return (
     <>
       <div className="space-y-4">
+        {/* Search */}
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="flex-1 relative">
             <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input type="text" placeholder="Pretražite po nazivu firme, gradu ili PIB-u..." value={search}
+            <input
+              type="text"
+              placeholder="Pretražite po nazivu firme, gradu ili PIB-u..."
+              value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500 bg-white" />
+              className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary-500 bg-white"
+            />
           </div>
-          <button type="button" onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center gap-2 px-4 py-2.5 border rounded-xl text-sm font-medium transition-colors ${showFilters ? 'border-primary-500 bg-primary-50 text-primary-700' : 'border-gray-300 text-gray-600 hover:bg-gray-50'}`}>
-            <SlidersHorizontal size={16} />
-            <span className="hidden sm:inline">Filteri</span>
+          <button type="submit" className="px-4 py-2.5 bg-primary-600 text-white rounded-xl text-sm font-medium hover:bg-primary-700 transition-colors">
+            Traži
           </button>
         </form>
 
-        {showFilters && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-white border border-gray-200 rounded-2xl">
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">Grad</label>
-              <select value={city} onChange={e => updateFilter('city', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-primary-500">
-                <option value="">Svi gradovi</option>
-                {serbianCities.map(c => <option key={c} value={c}>{c}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">Tip korisnika</label>
-              <select value={userType} onChange={e => updateFilter('userType', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-primary-500">
-                <option value="">Svi</option>
-                <option value="GENERATOR">Generatori</option>
-                <option value="COLLECTOR">Sakupljači</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">Kategorija otpada</label>
-              <select value={wasteCategory} onChange={e => updateFilter('wasteCategory', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-primary-500">
-                <option value="">Sve kategorije</option>
-                {wasteCategories.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
-              </select>
-            </div>
+        {/* Filters — always visible */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-white border border-gray-200 rounded-2xl">
+          <div>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Grad</label>
+            <select
+              value={city}
+              onChange={e => updateFilter('city', e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-primary-500"
+            >
+              <option value="">Svi gradovi</option>
+              {availableCities.map(c => <option key={c} value={c}>{c}</option>)}
+            </select>
           </div>
-        )}
+          <div>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Tip korisnika</label>
+            <select
+              value={userType}
+              onChange={e => updateFilter('userType', e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-primary-500"
+            >
+              <option value="">Svi</option>
+              <option value="GENERATOR">Generatori</option>
+              <option value="COLLECTOR">Sakupljači</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Kategorija otpada</label>
+            <select
+              value={wasteCategory}
+              onChange={e => updateFilter('wasteCategory', e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-primary-500"
+            >
+              <option value="">Sve kategorije</option>
+              {wasteCategories.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
+            </select>
+          </div>
+        </div>
 
         {hasFilters && (
           <button onClick={clearAll} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-500 transition-colors">

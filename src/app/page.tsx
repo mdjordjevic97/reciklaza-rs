@@ -1,7 +1,9 @@
 import Link from 'next/link'
-import { ArrowRight, Recycle, Search, MessageSquare, Factory, Truck, BarChart3 } from 'lucide-react'
+import { ArrowRight, Recycle, Search, MessageSquare, Factory, Truck, BarChart3, Lock, MapPin, Package } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import { prisma } from '@/lib/prisma'
+import { getCategoryLabel } from '@/lib/constants/waste-categories'
 
 const steps = [
   { icon: Factory, title: 'Registrujte se', desc: 'Kreirajte nalog kao generator ili sakupljač otpada i dodajte vaše dozvole.' },
@@ -9,12 +11,37 @@ const steps = [
   { icon: MessageSquare, title: 'Dogovorite se', desc: 'Kontaktirajte drugu stranu direktno kroz platformu i dogovorite detalje.' },
 ]
 
+async function getPreviewListings() {
+  try {
+    return await prisma.listing.findMany({
+      where: { status: 'ACTIVE' },
+      select: {
+        id: true,
+        title: true,
+        municipality: true,
+        wasteCategory: true,
+        quantity: true,
+        unit: true,
+        pricePerUnit: true,
+        currency: true,
+        user: { select: { companyName: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 6,
+    })
+  } catch {
+    return []
+  }
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const listings = await getPreviewListings()
+
   return (
     <>
       <Navbar />
       <main>
+        {/* Hero */}
         <section className="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 py-24 sm:py-32 lg:py-40">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '40px 40px' }} />
           <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl" />
@@ -41,6 +68,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Kako funkcioniše */}
         <section className="py-16 sm:py-20 lg:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
@@ -64,7 +92,67 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20 bg-gray-50">
+        {/* Preview oglasa */}
+        {listings.length > 0 && (
+          <section className="py-16 sm:py-20 bg-gray-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-10">
+                <span className="inline-block text-primary-600 font-semibold text-sm tracking-wide uppercase mb-3">Aktuelni oglasi</span>
+                <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Najnoviji oglasi na platformi</h2>
+                <p className="mt-3 text-gray-500 max-w-xl mx-auto">Registrujte se da biste videli sve detalje i stupili u kontakt sa korisnicima.</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {listings.map(listing => (
+                  <Link key={listing.id} href="/prijava" className="group relative bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-all">
+                    <div className="p-5">
+                      <div className="flex items-start justify-between gap-2 mb-3">
+                        <span className="px-2.5 py-1 bg-primary-50 text-primary-700 rounded-lg text-xs font-semibold">
+                          {getCategoryLabel(listing.wasteCategory)}
+                        </span>
+                        <div className="flex items-center gap-1 text-xs text-gray-400">
+                          <MapPin size={12} />
+                          {listing.municipality}
+                        </div>
+                      </div>
+                      <h3 className="font-bold text-gray-900 mb-1 line-clamp-1">{listing.title}</h3>
+                      <p className="text-xs text-gray-400 mb-3">{listing.user.companyName}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1.5 text-sm text-gray-600">
+                          <Package size={14} className="text-gray-400" />
+                          <span>{Number(listing.quantity).toLocaleString('sr-RS')} {listing.unit}</span>
+                        </div>
+                        {listing.pricePerUnit ? (
+                          <span className="text-sm font-semibold text-primary-600">
+                            {Number(listing.pricePerUnit).toLocaleString('sr-RS')} {listing.currency}/{listing.unit}
+                          </span>
+                        ) : (
+                          <span className="text-xs text-gray-400">Cena na upit</span>
+                        )}
+                      </div>
+                    </div>
+                    {/* Lock overlay */}
+                    <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl">
+                      <div className="flex flex-col items-center gap-2 text-center px-4">
+                        <div className="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center">
+                          <Lock size={18} className="text-white" />
+                        </div>
+                        <span className="text-sm font-semibold text-gray-900">Prijavite se da vidite detalje</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+              <div className="text-center mt-8">
+                <Link href="/prijava" className="inline-flex items-center gap-2 bg-primary-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-700 transition-all shadow-sm hover:-translate-y-0.5">
+                  Prijavite se da vidite sve oglase <ArrowRight size={18} />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Dva tipa korisnika */}
+        <section className="py-16 sm:py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <span className="inline-block text-primary-600 font-semibold text-sm tracking-wide uppercase mb-3">Za koga je platforma</span>
@@ -103,6 +191,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* CTA */}
         <section className="py-16 sm:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 rounded-3xl p-8 sm:p-12 lg:p-16 text-center relative overflow-hidden">
