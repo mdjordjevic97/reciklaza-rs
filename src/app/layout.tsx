@@ -6,6 +6,9 @@ import "./globals.css"
 export const metadata: Metadata = {
   title: "Reciklaža.rs — Kupovina i prodaja otpada",
   description: "Marketplace za kupovinu i prodaju otpada. Povežite se sa generatorima i sakupljačima otpada u Srbiji.",
+  verification: {
+    google: 'f7486451a8f622c2',
+  },
 }
 
 export default function RootLayout({
