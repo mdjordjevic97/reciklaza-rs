@@ -48,8 +48,18 @@ export default async function SakupljaciPage({ params }: Props) {
 
   const otherCities = Object.entries(cities).filter(([s]) => s !== grad)
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Korisnici', item: 'https://reciklaza.rs/korisnici' },
+      { '@type': 'ListItem', position: 2, name: `Sakupljači — ${city}`, item: `https://reciklaza.rs/sakupljaci/${grad}` },
+    ],
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
       <main className="flex-1">
         <div className="bg-gradient-to-r from-primary-800 to-primary-600 py-10 sm:py-14">

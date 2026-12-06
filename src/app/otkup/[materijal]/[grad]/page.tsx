@@ -63,8 +63,29 @@ export default async function OtkupPage({ params }: Props) {
   const otherCities = Object.entries(cities).filter(([s]) => s !== grad).slice(0, 8)
   const otherMaterials = Object.entries(materials).filter(([s]) => s !== materijal).slice(0, 6)
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Oglasi', item: 'https://reciklaza.rs/oglasi' },
+          { '@type': 'ListItem', position: 2, name: mat.label, item: `https://reciklaza.rs/otkup/${materijal}/beograd` },
+          { '@type': 'ListItem', position: 3, name: city, item: `https://reciklaza.rs/otkup/${materijal}/${grad}` },
+        ],
+      },
+      {
+        '@type': 'WebPage',
+        name: `Otkup ${mat.labelGenitive} — ${city}`,
+        description: mat.description,
+        url: `https://reciklaza.rs/otkup/${materijal}/${grad}`,
+      },
+    ],
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
       <main className="flex-1">
         <div className="bg-gradient-to-r from-primary-800 to-primary-600 py-10 sm:py-14">

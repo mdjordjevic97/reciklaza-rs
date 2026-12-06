@@ -38,8 +38,33 @@ async function getPreviewListings() {
 export default async function HomePage() {
   const listings = await getPreviewListings()
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        url: 'https://reciklaza.rs',
+        name: 'Reciklaža.rs',
+        description: 'Marketplace za kupovinu i prodaju otpada u Srbiji',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: 'https://reciklaza.rs/oglasi?search={search_term_string}',
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': 'Organization',
+        url: 'https://reciklaza.rs',
+        name: 'Reciklaža.rs',
+        description: 'Platforma za kupovinu i prodaju otpada. Povezuje generatore i sakupljače otpada u Srbiji.',
+        areaServed: { '@type': 'Country', name: 'Serbia' },
+      },
+    ],
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
       <main>
         <AdBannerSlot position="TOP" />
