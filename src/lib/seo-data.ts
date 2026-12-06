@@ -28,12 +28,12 @@ export const materials: Record<string, MaterialData> = {
     wasteCategory: 'obojeni-metali',
     description: 'Otkup i prodaja bakarnog otpada. Pronađite registrovane sakupljače bakra i obojenih metala.',
   },
-  'mesing': {
-    label: 'Mesing',
-    labelGenitive: 'mesinga',
-    wasteSubcategory: 'mesing',
-    wasteCategory: 'obojeni-metali',
-    description: 'Otkup i prodaja mesinga. Povežite se sa sakupljačima obojenih metala u Srbiji.',
+  'auto-otpad': {
+    label: 'Auto otpad',
+    labelGenitive: 'auto otpada',
+    wasteSubcategory: 'auto-otpad',
+    wasteCategory: 'posebni-tokovi',
+    description: 'Otkup auto otpada — vozila, karoserija, rezervnih delova i metalnog otpada iz automobila. Registrovani auto otpadi u Srbiji.',
   },
   'kablovi': {
     label: 'Kablovi i žica',
