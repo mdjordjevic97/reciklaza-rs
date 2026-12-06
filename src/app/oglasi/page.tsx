@@ -7,6 +7,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ListingCard from '@/components/listings/ListingCard'
 import ListingFilters from '@/components/listings/ListingFilters'
+import AdBannerSlot from '@/components/ads/AdBannerSlot'
 import Spinner from '@/components/ui/Spinner'
 
 function ListingsContent() {
@@ -91,10 +92,19 @@ export default function OglasiPage() {
             <p className="text-primary-100 mt-2">Pronađite otpad za reciklažu ili prodajte vaš otpad</p>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <Suspense fallback={<div className="flex justify-center py-20"><Spinner size={32} /></div>}>
-            <ListingsContent />
-          </Suspense>
+        <AdBannerSlot position="TOP" className="w-full max-h-24 overflow-hidden" />
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex gap-6">
+          <aside className="hidden 2xl:block w-40 shrink-0 pt-2">
+            <AdBannerSlot position="LEFT" className="sticky top-4" />
+          </aside>
+          <div className="flex-1 min-w-0">
+            <Suspense fallback={<div className="flex justify-center py-20"><Spinner size={32} /></div>}>
+              <ListingsContent />
+            </Suspense>
+          </div>
+          <aside className="hidden 2xl:block w-40 shrink-0 pt-2">
+            <AdBannerSlot position="RIGHT" className="sticky top-4" />
+          </aside>
         </div>
       </main>
       <Footer />

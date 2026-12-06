@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Search, Plus, Edit, Trash2, Package } from 'lucide-react'
+import { Search, Plus, Edit, Trash2, Package, Star } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
 import { formatPrice } from '@/lib/utils/format'
@@ -27,6 +27,15 @@ export default function AdminListingsPage() {
     if (!confirm(`Obrisati oglas "${title}"?`)) return
     await fetch(`/api/admin/listings/${id}`, { method: 'DELETE' })
     setListings(prev => prev.filter(l => l.id !== id))
+  }
+
+  const handleToggleFeatured = async (id: string, isFeatured: boolean) => {
+    await fetch(`/api/admin/listings/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ isFeatured: !isFeatured }),
+    })
+    setListings(prev => prev.map(l => l.id === id ? { ...l, isFeatured: !isFeatured } : l))
   }
 
   return (
@@ -79,6 +88,13 @@ export default function AdminListingsPage() {
                 </td>
                 <td className="px-4 py-3 text-right">
                   <div className="flex items-center justify-end gap-1">
+                    <button
+                      onClick={() => handleToggleFeatured(listing.id, listing.isFeatured)}
+                      className={`p-1.5 rounded-lg hover:bg-amber-50 transition-colors ${listing.isFeatured ? 'text-amber-500' : 'text-gray-300 hover:text-amber-400'}`}
+                      title={listing.isFeatured ? 'Ukloni isticanje' : 'Istakni oglas'}
+                    >
+                      <Star size={16} fill={listing.isFeatured ? 'currentColor' : 'none'} />
+                    </button>
                     <Link href={`/admin/oglasi/${listing.id}`} className="p-1.5 text-gray-400 hover:text-primary-600 rounded-lg hover:bg-gray-100"><Edit size={16} /></Link>
                     <button onClick={() => handleDelete(listing.id, listing.title)} className="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50"><Trash2 size={16} /></button>
                   </div>

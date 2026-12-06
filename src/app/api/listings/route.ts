@@ -39,7 +39,7 @@ export async function GET(request: Request) {
         user: { select: { id: true, companyName: true, city: true, userType: true, avatarUrl: true, verified: true } },
         images: { orderBy: { displayOrder: 'asc' }, take: 1 },
       },
-      orderBy: { createdAt: 'desc' },
+      orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }],
       skip: (page - 1) * limit,
       take: limit,
     }),

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Recycle, Mail, Phone, MapPin } from 'lucide-react'
+import AdBannerSlot from '@/components/ads/AdBannerSlot'
 
 const gradovi = ['Beograd', 'Novi Sad', 'Niš', 'Kragujevac', 'Subotica']
 
@@ -19,7 +20,9 @@ const seoOglasi = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300 mt-auto">
+    <>
+      <AdBannerSlot position="BOTTOM" className="w-full max-h-24 overflow-hidden" />
+      <footer className="bg-gray-900 text-gray-300 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
 
@@ -101,6 +104,7 @@ export default function Footer() {
           </p>
         </div>
       </div>
-    </footer>
+      </footer>
+    </>
   )
 }

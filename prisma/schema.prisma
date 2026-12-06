@@ -88,6 +88,8 @@ model Listing {
   municipality     String
   address          String?
   listingType      String        @default("SELL")
+  isFeatured       Boolean       @default(false)
+  featuredUntil    DateTime?
   status           ListingStatus @default(ACTIVE)
   viewsCount       Int           @default(0)
   createdAt        DateTime      @default(now())
@@ -144,6 +146,19 @@ model Message {
 
   @@index([conversationId, createdAt])
   @@index([conversationId, read])
+}
+
+model AdBanner {
+  id        String   @id @default(cuid())
+  position  String   // TOP, BOTTOM, LEFT, RIGHT
+  imageUrl  String
+  linkUrl   String
+  altText   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([position, isActive])
 }
 
 model AdminNotification {

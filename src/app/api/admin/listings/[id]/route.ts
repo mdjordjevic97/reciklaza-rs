@@ -31,6 +31,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         municipality: body.municipality || undefined,
         address: body.address !== undefined ? (body.address ? sanitizeText(body.address) : null) : undefined,
         status: body.status || undefined,
+        isFeatured: body.isFeatured ?? undefined,
+        featuredUntil: body.featuredUntil !== undefined ? (body.featuredUntil ? new Date(body.featuredUntil) : null) : undefined,
       },
     })
 

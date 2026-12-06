@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Shield, Users, Package, MessageSquare, ChevronLeft, Bell } from 'lucide-react'
+import { Shield, Users, Package, MessageSquare, ChevronLeft, Bell, Megaphone } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 
 const adminLinks = [
@@ -12,6 +12,7 @@ const adminLinks = [
   { href: '/admin/korisnici', label: 'Korisnici', icon: Users },
   { href: '/admin/oglasi', label: 'Oglasi', icon: Package },
   { href: '/admin/poruka-svima', label: 'Poruka svima', icon: MessageSquare },
+  { href: '/admin/reklame', label: 'Reklame', icon: Megaphone },
 ]
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

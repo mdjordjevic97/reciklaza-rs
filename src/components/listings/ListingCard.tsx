@@ -13,6 +13,7 @@ type ListingCardProps = {
     wasteSubcategory?: string | null
     isHazardous?: boolean
     listingType?: string
+    isFeatured?: boolean
     quantity: number
     unit: string
     pricePerUnit: number | null
@@ -31,7 +32,11 @@ export default function ListingCard({ listing }: ListingCardProps) {
   return (
     <Link
       href={`/oglasi/${listing.id}`}
-      className="group bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden hover:-translate-y-1"
+      className={`group bg-white rounded-2xl border shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden hover:-translate-y-1 ${
+        listing.isFeatured
+          ? 'border-amber-400 ring-1 ring-amber-300 shadow-amber-100'
+          : 'border-gray-200'
+      }`}
     >
       <div className="aspect-[16/10] bg-gray-100 relative overflow-hidden">
         {image ? (
@@ -42,6 +47,9 @@ export default function ListingCard({ listing }: ListingCardProps) {
           </div>
         )}
         <div className="absolute top-3 left-3 flex gap-1.5">
+          {listing.isFeatured && (
+            <Badge variant="warning">★ Istaknuto</Badge>
+          )}
           {listing.listingType === 'BUY' && (
             <Badge variant="success">Kupovina</Badge>
           )}
