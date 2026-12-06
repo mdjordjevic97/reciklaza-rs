@@ -30,7 +30,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
     const listing = await prisma.listing.findUnique({ where: { id } })
     if (!listing) return NextResponse.json({ error: 'Oglas nije pronađen.' }, { status: 404 })
-    if (listing.userId !== session.user.id) return NextResponse.json({ error: 'Nemate dozvolu.' }, { status: 403 })
+    if (listing.userId !== session.user.id && !session.user.isAdmin) return NextResponse.json({ error: 'Nemate dozvolu.' }, { status: 403 })
 
     const body = await request.json()
     const parsed = listingSchema.safeParse(body)
@@ -70,7 +70,7 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
 
     const listing = await prisma.listing.findUnique({ where: { id } })
     if (!listing) return NextResponse.json({ error: 'Oglas nije pronađen.' }, { status: 404 })
-    if (listing.userId !== session.user.id) return NextResponse.json({ error: 'Nemate dozvolu.' }, { status: 403 })
+    if (listing.userId !== session.user.id && !session.user.isAdmin) return NextResponse.json({ error: 'Nemate dozvolu.' }, { status: 403 })
 
     await prisma.listing.delete({ where: { id } })
     return NextResponse.json({ success: true })
