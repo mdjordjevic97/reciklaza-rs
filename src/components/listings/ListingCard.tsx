@@ -12,6 +12,7 @@ type ListingCardProps = {
     wasteCategory: string
     wasteSubcategory?: string | null
     isHazardous?: boolean
+    listingType?: string
     quantity: number
     unit: string
     pricePerUnit: number | null
@@ -41,6 +42,9 @@ export default function ListingCard({ listing }: ListingCardProps) {
           </div>
         )}
         <div className="absolute top-3 left-3 flex gap-1.5">
+          {listing.listingType === 'BUY' && (
+            <Badge variant="success">Kupovina</Badge>
+          )}
           {listing.isHazardous && (
             <Badge variant="danger">
               <AlertTriangle size={10} className="mr-0.5" /> Opasan

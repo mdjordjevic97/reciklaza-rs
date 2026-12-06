@@ -11,6 +11,7 @@ export async function GET(request: Request) {
   const subcategory = searchParams.get('subcategory')
   const municipality = searchParams.get('municipality')
   const hazardous = searchParams.get('hazardous')
+  const listingType = searchParams.get('listingType')
   const search = searchParams.get('search')
   const userId = searchParams.get('userId')
   const page = parseInt(searchParams.get('page') || '1')
@@ -22,6 +23,7 @@ export async function GET(request: Request) {
   if (municipality) where.municipality = municipality
   if (hazardous === 'true') where.isHazardous = true
   if (hazardous === 'false') where.isHazardous = false
+  if (listingType) where.listingType = listingType
   if (search) {
     where.OR = [
       { title: { contains: search } },
@@ -80,6 +82,7 @@ export async function POST(request: Request) {
         pricePerUnit: data.pricePerUnit,
         municipality: data.municipality,
         address: data.address ? sanitizeText(data.address) : null,
+        listingType: data.listingType || 'SELL',
       },
     })
 

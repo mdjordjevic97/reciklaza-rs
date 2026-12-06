@@ -47,6 +47,7 @@ export default function EditListingPage() {
                 pricePerUnit: listing.pricePerUnit ? Number(listing.pricePerUnit) : null,
                 municipality: listing.municipality,
                 address: listing.address,
+                listingType: listing.listingType || 'SELL',
                 images: listing.images,
               }} />
             </Card>

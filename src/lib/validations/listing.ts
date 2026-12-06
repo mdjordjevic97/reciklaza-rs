@@ -12,6 +12,7 @@ export const listingSchema = z.object({
   pricePerUnit: z.number().positive().nullable(),
   municipality: z.string().min(1, 'Opština je obavezna'),
   address: z.string().optional(),
+  listingType: z.enum(['SELL', 'BUY']).default('SELL'),
 })
 
 export type ListingInput = z.infer<typeof listingSchema>

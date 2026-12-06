@@ -87,6 +87,7 @@ model Listing {
   currency         String        @default("RSD")
   municipality     String
   address          String?
+  listingType      String        @default("SELL")
   status           ListingStatus @default(ACTIVE)
   viewsCount       Int           @default(0)
   createdAt        DateTime      @default(now())

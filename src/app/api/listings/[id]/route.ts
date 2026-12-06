@@ -51,6 +51,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         pricePerUnit: data.pricePerUnit,
         municipality: data.municipality,
         address: data.address ? sanitizeText(data.address) : null,
+        listingType: data.listingType || 'SELL',
       },
     })
 
