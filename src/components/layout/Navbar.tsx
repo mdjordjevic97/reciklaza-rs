@@ -15,7 +15,7 @@ export default function Navbar() {
 
   const isActive = (path: string) => pathname === path
 
-  const isGenerator = session?.user?.userType === 'GENERATOR'
+  const canPost = session?.user?.userType === 'GENERATOR' || session?.user?.userType === 'COLLECTOR'
   const [unreadMessages, setUnreadMessages] = useState(0)
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: '/oglasi', label: 'Oglasi', icon: undefined, badge: 0 },
-    ...(isGenerator ? [{ href: '/oglasi/novi', label: 'Postavi oglas', icon: Plus, badge: 0 }] : []),
+    ...(canPost ? [{ href: '/oglasi/novi', label: 'Postavi oglas', icon: Plus, badge: 0 }] : []),
     { href: '/korisnici', label: 'Korisnici', icon: Users, badge: 0 },
     { href: '/poruke', label: 'Poruke', icon: MessageSquare, badge: unreadMessages },
     ...(session?.user?.isAdmin ? [{ href: '/admin', label: 'Admin', icon: Shield, badge: 0 }] : []),
