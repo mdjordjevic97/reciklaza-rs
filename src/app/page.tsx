@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Recycle, Search, MessageSquare, Factory, Truck, BarChart3, Lock, MapPin, Package } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import AdBannerSlot from '@/components/ads/AdBannerSlot'
 import { prisma } from '@/lib/prisma'
 import { getCategoryLabel } from '@/lib/constants/waste-categories'
 
@@ -41,6 +42,7 @@ export default async function HomePage() {
     <>
       <Navbar />
       <main>
+        <AdBannerSlot position="TOP" />
         {/* Hero */}
         <section className="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 py-24 sm:py-32 lg:py-40">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '40px 40px' }} />

@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { Search, X, Factory, Truck, MapPin, ShieldCheck, Users } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import AdBannerSlot from '@/components/ads/AdBannerSlot'
 import Avatar from '@/components/ui/Avatar'
 import Badge from '@/components/ui/Badge'
 import Spinner from '@/components/ui/Spinner'
@@ -192,6 +193,7 @@ export default function KorisniciPage() {
     <>
       <Navbar />
       <main className="flex-1">
+        <AdBannerSlot position="TOP" />
         <div className="bg-gradient-to-r from-primary-800 to-primary-600 py-10 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 className="text-2xl sm:text-3xl font-bold text-white">Korisnici</h1>
