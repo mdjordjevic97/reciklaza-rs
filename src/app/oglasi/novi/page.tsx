@@ -13,9 +13,9 @@ import Button from '@/components/ui/Button'
 export default function NoviOglasPage() {
   const { data: session } = useSession()
   const router = useRouter()
-  const isGenerator = session?.user?.userType === 'GENERATOR'
+  const canPost = session?.user?.userType === 'GENERATOR' || session?.user?.userType === 'COLLECTOR'
 
-  if (session && !isGenerator) {
+  if (session && !canPost) {
     return (
       <>
         <Navbar />
@@ -25,7 +25,7 @@ export default function NoviOglasPage() {
               <ShieldAlert size={32} className="text-amber-600" />
             </div>
             <h2 className="text-xl font-bold text-gray-900 mb-2">Nemate pristup</h2>
-            <p className="text-gray-500 text-sm mb-6">Samo generatori otpada mogu postavljati oglase. Sakupljači mogu pregledati i kontaktirati generatore.</p>
+            <p className="text-gray-500 text-sm mb-6">Morate biti registrovani korisnik da biste postavljali oglase.</p>
             <Button onClick={() => router.push('/oglasi')}>Pregledaj oglase</Button>
           </div>
         </main>
