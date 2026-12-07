@@ -36,13 +36,18 @@ export default function Navbar() {
     return () => clearInterval(interval)
   }, [session?.user])
 
-  const navLinks = [
+  const publicLinks = [
     { href: '/oglasi', label: 'Oglasi', icon: undefined, badge: 0 },
-    ...(canPost ? [{ href: '/oglasi/novi', label: 'Postavi oglas', icon: Plus, badge: 0 }] : []),
     { href: '/korisnici', label: 'Korisnici', icon: Users, badge: 0 },
+  ]
+
+  const authLinks = [
+    ...(canPost ? [{ href: '/oglasi/novi', label: 'Postavi oglas', icon: Plus, badge: 0 }] : []),
     { href: '/poruke', label: 'Poruke', icon: MessageSquare, badge: unreadMessages },
     ...(session?.user?.isAdmin ? [{ href: '/admin', label: 'Admin', icon: Shield, badge: 0 }] : []),
   ]
+
+  const navLinks = [...publicLinks, ...(session ? authLinks : [])]
 
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
@@ -56,27 +61,25 @@ export default function Navbar() {
             <span className="text-gray-400 font-normal text-sm">.rs</span>
           </Link>
 
-          {session && (
-            <div className="hidden lg:flex items-center gap-1">
-              {navLinks.map(({ href, label, icon: Icon, badge }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className={`relative flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    isActive(href)
-                      ? 'text-primary-700 bg-primary-50'
-                      : 'text-gray-600 hover:text-primary-700 hover:bg-gray-50'
-                  }`}
-                >
-                  {Icon && <Icon size={16} />}
-                  {label}
-                  {badge > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">{badge > 99 ? '99+' : badge}</span>
-                  )}
-                </Link>
-              ))}
-            </div>
-          )}
+          <div className="hidden lg:flex items-center gap-1">
+            {navLinks.map(({ href, label, icon: Icon, badge }) => (
+              <Link
+                key={href}
+                href={href}
+                className={`relative flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive(href)
+                    ? 'text-primary-700 bg-primary-50'
+                    : 'text-gray-600 hover:text-primary-700 hover:bg-gray-50'
+                }`}
+              >
+                {Icon && <Icon size={16} />}
+                {label}
+                {badge > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">{badge > 99 ? '99+' : badge}</span>
+                )}
+              </Link>
+            ))}
+          </div>
 
           <div className="hidden lg:flex items-center gap-3">
             {session ? (
@@ -198,12 +201,27 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <Link href="/prijava" onClick={() => setMobileOpen(false)} className="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50">
-                  Prijava
-                </Link>
-                <Link href="/registracija" onClick={() => setMobileOpen(false)} className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-primary-600 hover:bg-primary-50">
-                  Registracija
-                </Link>
+                {publicLinks.map(({ href, label, icon: Icon }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                      isActive(href) ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:bg-gray-50'
+                    }`}
+                  >
+                    {Icon && <Icon size={16} />}
+                    {label}
+                  </Link>
+                ))}
+                <div className="border-t border-gray-100 pt-2 mt-2 space-y-1">
+                  <Link href="/prijava" onClick={() => setMobileOpen(false)} className="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50">
+                    Prijava
+                  </Link>
+                  <Link href="/registracija" onClick={() => setMobileOpen(false)} className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-primary-600 hover:bg-primary-50">
+                    Registracija
+                  </Link>
+                </div>
               </>
             )}
           </div>
