@@ -97,7 +97,9 @@ export default function ListingForm({ initialData }: ListingFormProps) {
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.error || 'Greška pri čuvanju.')
+        const details = data.details?.fieldErrors
+        const firstFieldError = details ? Object.entries(details).map(([k, v]) => `${k}: ${(v as string[]).join(', ')}`).join(' | ') : ''
+        setError((data.error || 'Greška pri čuvanju.') + (firstFieldError ? ` (${firstFieldError})` : ''))
         setLoading(false)
         return
       }
