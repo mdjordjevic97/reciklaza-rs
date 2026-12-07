@@ -70,6 +70,19 @@ export const wasteCategories: WasteCategory[] = [
     label: 'Ostale vrste otpada',
     subcategories: [],
   },
+  {
+    value: 'usluge',
+    label: 'Usluge',
+    subcategories: [
+      { value: 'savetovanje', label: 'Savetovanje i konsalting' },
+      { value: 'izrada-planova', label: 'Izrada planova upravljanja otpadom' },
+      { value: 'vodjenje-dokumentacije', label: 'Vođenje dokumentacije' },
+      { value: 'prevoz-otpada', label: 'Prevoz otpada' },
+      { value: 'analiza-otpada', label: 'Analiza i karakterizacija otpada' },
+      { value: 'obuka', label: 'Obuka i edukacija' },
+      { value: 'ostale-usluge', label: 'Ostale usluge' },
+    ],
+  },
 ]
 
 export function getCategoryLabel(value: string): string {

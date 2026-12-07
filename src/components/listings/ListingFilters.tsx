@@ -71,6 +71,7 @@ export default function ListingFilters() {
             <option value="">Svi oglasi</option>
             <option value="SELL">Prodaja</option>
             <option value="BUY">Kupovina</option>
+            <option value="SERVICE">Usluge</option>
           </select>
         </div>
         <div>

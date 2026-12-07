@@ -136,6 +136,12 @@ export default function ListingForm({ initialData }: ListingFormProps) {
               <input type="radio" name="listingType" checked={form.listingType === 'BUY'} onChange={() => update('listingType', 'BUY')} className="sr-only" />
               <span className="text-sm font-semibold">Kupujem otpad</span>
             </label>
+            <label className={`flex-1 flex items-center justify-center gap-2 p-3.5 border-2 rounded-xl cursor-pointer transition-all ${
+              form.listingType === 'SERVICE' ? 'border-violet-500 bg-violet-50 text-violet-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'
+            }`}>
+              <input type="radio" name="listingType" checked={form.listingType === 'SERVICE'} onChange={() => update('listingType', 'SERVICE')} className="sr-only" />
+              <span className="text-sm font-semibold">Nudim uslugu</span>
+            </label>
           </div>
         </div>
 
@@ -164,34 +170,36 @@ export default function ListingForm({ initialData }: ListingFormProps) {
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input id="wasteIndexNumber" label="Indeksni broj otpada" placeholder="npr. 15 01 02" value={form.wasteIndexNumber} onChange={e => update('wasteIndexNumber', e.target.value)} />
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">Vrsta otpada *</label>
-            <div className="flex gap-4 mt-2">
-              <label className={`flex-1 flex items-center justify-center gap-2 p-3 border-2 rounded-xl cursor-pointer transition-all ${
-                !form.isHazardous ? 'border-primary-500 bg-primary-50 text-primary-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'
-              }`}>
-                <input type="radio" name="hazardous" checked={!form.isHazardous} onChange={() => update('isHazardous', false)} className="sr-only" />
-                <span className="text-sm font-medium">Neopasan</span>
-              </label>
-              <label className={`flex-1 flex items-center justify-center gap-2 p-3 border-2 rounded-xl cursor-pointer transition-all ${
-                form.isHazardous ? 'border-red-500 bg-red-50 text-red-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'
-              }`}>
-                <input type="radio" name="hazardous" checked={form.isHazardous} onChange={() => update('isHazardous', true)} className="sr-only" />
-                <span className="text-sm font-medium">Opasan</span>
-              </label>
+        {form.listingType !== 'SERVICE' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Input id="wasteIndexNumber" label="Indeksni broj otpada" placeholder="npr. 15 01 02" value={form.wasteIndexNumber} onChange={e => update('wasteIndexNumber', e.target.value)} />
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1.5">Vrsta otpada *</label>
+              <div className="flex gap-4 mt-2">
+                <label className={`flex-1 flex items-center justify-center gap-2 p-3 border-2 rounded-xl cursor-pointer transition-all ${
+                  !form.isHazardous ? 'border-primary-500 bg-primary-50 text-primary-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'
+                }`}>
+                  <input type="radio" name="hazardous" checked={!form.isHazardous} onChange={() => update('isHazardous', false)} className="sr-only" />
+                  <span className="text-sm font-medium">Neopasan</span>
+                </label>
+                <label className={`flex-1 flex items-center justify-center gap-2 p-3 border-2 rounded-xl cursor-pointer transition-all ${
+                  form.isHazardous ? 'border-red-500 bg-red-50 text-red-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'
+                }`}>
+                  <input type="radio" name="hazardous" checked={form.isHazardous} onChange={() => update('isHazardous', true)} className="sr-only" />
+                  <span className="text-sm font-medium">Opasan</span>
+                </label>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Input id="quantity" label="Količina *" type="number" step="0.01" min="0" placeholder="100" value={form.quantity} onChange={e => update('quantity', e.target.value)} />
-          <Select id="unit" label="Jedinica mere" options={units} value={form.unit} onChange={e => update('unit', e.target.value)} />
+          <Input id="quantity" label={form.listingType === 'SERVICE' ? 'Kapacitet *' : 'Količina *'} type="number" step="0.01" min="0" placeholder={form.listingType === 'SERVICE' ? '1' : '100'} value={form.quantity} onChange={e => update('quantity', e.target.value)} />
+          <Select id="unit" label="Jedinica" options={units} value={form.unit} onChange={e => update('unit', e.target.value)} />
           <div>
             <Input
               id="pricePerUnit"
-              label="Cena po jedinici (RSD)"
+              label={form.listingType === 'SERVICE' ? 'Cena usluge (RSD)' : 'Cena po jedinici (RSD)'}
               type="number"
               step="0.01"
               min="0"

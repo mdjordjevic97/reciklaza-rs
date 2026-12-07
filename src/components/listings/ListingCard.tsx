@@ -53,6 +53,9 @@ export default function ListingCard({ listing }: ListingCardProps) {
           {listing.listingType === 'BUY' && (
             <Badge variant="success">Kupovina</Badge>
           )}
+          {listing.listingType === 'SERVICE' && (
+            <Badge variant="info">Usluga</Badge>
+          )}
           {listing.isHazardous && (
             <Badge variant="danger">
               <AlertTriangle size={10} className="mr-0.5" /> Opasan

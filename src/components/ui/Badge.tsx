@@ -1,6 +1,6 @@
 type BadgeProps = {
   children: React.ReactNode
-  variant?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'outline'
+  variant?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'outline' | 'info'
   className?: string
 }
 
@@ -11,6 +11,7 @@ const variants = {
   warning: 'bg-amber-100 text-amber-700',
   danger: 'bg-red-100 text-red-700',
   outline: 'border border-gray-300 text-gray-600',
+  info: 'bg-violet-100 text-violet-700',
 }
 
 export default function Badge({ children, variant = 'primary', className = '' }: BadgeProps) {
