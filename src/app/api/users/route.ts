@@ -14,7 +14,9 @@ export async function GET(request: Request) {
   const page = parseInt(searchParams.get('page') || '1')
   const limit = 12
 
-  const conditions: Prisma.UserWhereInput[] = []
+  const conditions: Prisma.UserWhereInput[] = [
+    { email: { not: 'monitor@reciklaza.rs' } },
+  ]
   if (session?.user?.id) conditions.push({ id: { not: session.user.id } })
 
   if (city) conditions.push({ city })
