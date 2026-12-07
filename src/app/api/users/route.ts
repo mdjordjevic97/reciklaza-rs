@@ -16,6 +16,7 @@ export async function GET(request: Request) {
 
   const conditions: Prisma.UserWhereInput[] = [
     { email: { not: 'monitor@reciklaza.rs' } },
+    { isAdmin: false },
   ]
   if (session?.user?.id) conditions.push({ id: { not: session.user.id } })
 
