@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     if (!session?.user) return NextResponse.json({ error: 'Neautorizovano.' }, { status: 401 })
 
     const user = await prisma.user.findUnique({ where: { id: session.user.id }, select: { userType: true } })
-    if (!user || (user.userType !== 'GENERATOR' && user.userType !== 'COLLECTOR')) {
+    if (!user || !['GENERATOR', 'COLLECTOR', 'SERVICE_PROVIDER'].includes(user.userType)) {
       return NextResponse.json({ error: 'Nemate dozvolu za postavljanje oglasa.' }, { status: 403 })
     }
 

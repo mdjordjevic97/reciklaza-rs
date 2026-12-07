@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     const city = formData.get('city') as string
     const contactPerson = sanitizeText(formData.get('contactPerson') as string)
     const phone = formData.get('phone') as string || undefined
-    const userType = formData.get('userType') as 'GENERATOR' | 'COLLECTOR'
+    const userType = formData.get('userType') as 'GENERATOR' | 'COLLECTOR' | 'SERVICE_PROVIDER'
     const permitFiles = formData.getAll('permits') as File[]
     const wasteCategoriesRaw = formData.getAll('wasteCategories') as string[]
     const wasteCategories = wasteCategoriesRaw.length ? JSON.stringify(wasteCategoriesRaw) : null
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Lozinka mora imati najmanje 8 karaktera.' }, { status: 400 })
     }
 
-    if (!['GENERATOR', 'COLLECTOR'].includes(userType)) {
+    if (!['GENERATOR', 'COLLECTOR', 'SERVICE_PROVIDER'].includes(userType)) {
       return NextResponse.json({ error: 'Nevalidan tip korisnika.' }, { status: 400 })
     }
 
@@ -119,7 +119,7 @@ export async function POST(request: Request) {
       data: {
         type: 'NEW_USER',
         title: 'Nova registracija',
-        message: `${companyName} (${userType === 'GENERATOR' ? 'Generator' : 'Sakupljač'}) iz grada ${city} se registrovao/la. PIB: ${pib}. Čeka verifikaciju.`,
+        message: `${companyName} (${userType === 'GENERATOR' ? 'Generator' : userType === 'COLLECTOR' ? 'Sakupljač' : 'Pružalac usluga'}) iz grada ${city} se registrovao/la. PIB: ${pib}. Čeka verifikaciju.`,
         data: JSON.stringify({ userId: user.id, companyName, pib, city, userType }),
       },
     })

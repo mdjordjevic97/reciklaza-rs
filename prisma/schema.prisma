@@ -10,6 +10,7 @@ datasource db {
 enum UserType {
   GENERATOR
   COLLECTOR
+  SERVICE_PROVIDER
 }
 
 enum PermitStatus {

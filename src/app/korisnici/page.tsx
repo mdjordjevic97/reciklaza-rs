@@ -3,7 +3,7 @@
 import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Search, X, Factory, Truck, MapPin, ShieldCheck, Users } from 'lucide-react'
+import { Search, X, Factory, Truck, Wrench, MapPin, ShieldCheck, Users } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import AdBannerSlot from '@/components/ads/AdBannerSlot'
@@ -13,7 +13,9 @@ import Spinner from '@/components/ui/Spinner'
 import { wasteCategories, getCategoryLabel } from '@/lib/constants/waste-categories'
 
 function UserCard({ user }: { user: any }) {
-  const Icon = user.userType === 'GENERATOR' ? Factory : Truck
+  const Icon = user.userType === 'GENERATOR' ? Factory : user.userType === 'COLLECTOR' ? Truck : Wrench
+  const badgeVariant = user.userType === 'GENERATOR' ? 'warning' : user.userType === 'COLLECTOR' ? 'success' : 'info'
+  const typeLabel = user.userType === 'GENERATOR' ? 'Generator' : user.userType === 'COLLECTOR' ? 'Sakupljač' : 'Pružalac usluga'
   let cats: string[] = []
   try { cats = JSON.parse(user.wasteCategories || '[]') } catch {}
 
@@ -31,9 +33,9 @@ function UserCard({ user }: { user: any }) {
             <span>{user.city}</span>
           </div>
           <div className="flex items-center gap-3 mt-2 flex-wrap">
-            <Badge variant={user.userType === 'GENERATOR' ? 'warning' : 'success'}>
+            <Badge variant={badgeVariant}>
               <Icon size={12} className="mr-1" />
-              {user.userType === 'GENERATOR' ? 'Generator' : 'Sakupljač'}
+              {typeLabel}
             </Badge>
             <span className="text-xs text-gray-400">{user._count.listings} oglasa</span>
           </div>
@@ -135,6 +137,7 @@ function UsersContent() {
               <option value="">Svi</option>
               <option value="GENERATOR">Generatori</option>
               <option value="COLLECTOR">Sakupljači</option>
+              <option value="SERVICE_PROVIDER">Pružaoci usluga</option>
             </select>
           </div>
           <div>

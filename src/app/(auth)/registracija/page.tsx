@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { signIn } from 'next-auth/react'
 import Link from 'next/link'
-import { Factory, Truck, Building2, Upload, ArrowRight, ArrowLeft, AlertCircle, Check, X } from 'lucide-react'
+import { Factory, Truck, Building2, Upload, ArrowRight, ArrowLeft, AlertCircle, Check, X, Wrench } from 'lucide-react'
 import Card from '@/components/ui/Card'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
@@ -13,7 +13,7 @@ import { serbianCities } from '@/lib/constants/serbian-cities'
 import { wasteCategories } from '@/lib/constants/waste-categories'
 
 type FormData = {
-  userType: 'GENERATOR' | 'COLLECTOR' | ''
+  userType: 'GENERATOR' | 'COLLECTOR' | 'SERVICE_PROVIDER' | ''
   companyName: string
   pib: string
   address: string
@@ -179,6 +179,7 @@ export default function RegisterPage() {
           {[
             { value: 'GENERATOR' as const, icon: Factory, title: 'Generator otpada', desc: 'Proizvodi otpad koji želi da proda ili preda na reciklažu' },
             { value: 'COLLECTOR' as const, icon: Truck, title: 'Sakupljač otpada', desc: 'Sakuplja, skladišti ili prerađuje otpad' },
+            { value: 'SERVICE_PROVIDER' as const, icon: Wrench, title: 'Pružalac usluga', desc: 'Pruža usluge u oblasti upravljanja otpadom (transport, tretman, konsalting)' },
           ].map(({ value, icon: Icon, title, desc }) => (
             <button
               key={value}
@@ -251,7 +252,7 @@ export default function RegisterPage() {
       {step === 2 && (
         <div className="space-y-4">
           <p className="text-sm text-gray-600">
-            Dodajte dozvole za {formData.userType === 'COLLECTOR' ? 'sakupljanje ili skladištenje' : 'upravljanje'} otpadom (PDF ili slika, maks. 10MB).
+            Dodajte dozvole za {formData.userType === 'COLLECTOR' ? 'sakupljanje ili skladištenje' : formData.userType === 'SERVICE_PROVIDER' ? 'pružanje usluga u oblasti otpada' : 'upravljanje'} otpadom (PDF ili slika, maks. 10MB).
           </p>
 
           <label className="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-gray-300 rounded-2xl cursor-pointer hover:border-primary-400 hover:bg-primary-50/50 transition-colors">

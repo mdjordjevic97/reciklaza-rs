@@ -49,7 +49,7 @@ export default function AdminNewUserPage() {
           <Input id="companyName" label="Naziv firme *" value={form.companyName} onChange={e => update('companyName', e.target.value)} required />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input id="pib" label="PIB *" maxLength={9} value={form.pib} onChange={e => update('pib', e.target.value)} required />
-            <Select id="userType" label="Tip korisnika *" options={[{ value: 'GENERATOR', label: 'Generator otpada' }, { value: 'COLLECTOR', label: 'Sakupljač otpada' }]} value={form.userType} onChange={e => update('userType', e.target.value)} />
+            <Select id="userType" label="Tip korisnika *" options={[{ value: 'GENERATOR', label: 'Generator otpada' }, { value: 'COLLECTOR', label: 'Sakupljač otpada' }, { value: 'SERVICE_PROVIDER', label: 'Pružalac usluga' }]} value={form.userType} onChange={e => update('userType', e.target.value)} />
           </div>
           <Input id="address" label="Adresa *" value={form.address} onChange={e => update('address', e.target.value)} required />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

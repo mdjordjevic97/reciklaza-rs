@@ -5,7 +5,6 @@ import { Prisma } from '@prisma/client'
 
 export async function GET(request: Request) {
   const session = await auth()
-  if (!session?.user) return NextResponse.json({ error: 'Neautorizovano.' }, { status: 401 })
 
   const { searchParams } = new URL(request.url)
   const city = searchParams.get('city')
@@ -15,12 +14,11 @@ export async function GET(request: Request) {
   const page = parseInt(searchParams.get('page') || '1')
   const limit = 12
 
-  const conditions: Prisma.UserWhereInput[] = [
-    { id: { not: session.user.id } },
-  ]
+  const conditions: Prisma.UserWhereInput[] = []
+  if (session?.user?.id) conditions.push({ id: { not: session.user.id } })
 
   if (city) conditions.push({ city })
-  if (userType) conditions.push({ userType: userType as 'GENERATOR' | 'COLLECTOR' })
+  if (userType) conditions.push({ userType: userType as 'GENERATOR' | 'COLLECTOR' | 'SERVICE_PROVIDER' })
   if (wasteCategory) conditions.push({ wasteCategories: { contains: wasteCategory } })
   if (search) {
     conditions.push({

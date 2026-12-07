@@ -9,7 +9,7 @@ import Textarea from '@/components/ui/Textarea'
 import Select from '@/components/ui/Select'
 import Button from '@/components/ui/Button'
 import { wasteCategories } from '@/lib/constants/waste-categories'
-import { serbianCities } from '@/lib/constants/serbian-cities'
+import { serbianMunicipalities } from '@/lib/constants/serbian-cities'
 import { units } from '@/lib/constants/units'
 
 export default function AdminNewListingPage() {
@@ -19,7 +19,7 @@ export default function AdminNewListingPage() {
   const [error, setError] = useState('')
   const [form, setForm] = useState({
     userId: '', title: '', description: '', wasteIndexNumber: '', wasteCategory: '',
-    quantity: '', unit: 'kg', pricePerUnit: '', negotiable: false, city: '', address: '',
+    quantity: '', unit: 'kg', pricePerUnit: '', negotiable: false, municipality: '', address: '',
   })
 
   useEffect(() => {
@@ -75,7 +75,7 @@ export default function AdminNewListingPage() {
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Select id="city" label="Grad *" placeholder="Izaberite" options={serbianCities.map(c => ({ value: c, label: c }))} value={form.city} onChange={e => update('city', e.target.value)} />
+            <Select id="municipality" label="Opština *" placeholder="Izaberite" options={serbianMunicipalities.map(c => ({ value: c, label: c }))} value={form.municipality} onChange={e => update('municipality', e.target.value)} />
             <Input id="address" label="Adresa" value={form.address} onChange={e => update('address', e.target.value)} />
           </div>
           <Button type="submit" loading={loading} size="lg"><Save size={18} /> Kreiraj oglas</Button>
