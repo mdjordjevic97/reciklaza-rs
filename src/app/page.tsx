@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import Link from 'next/link'
 import { ArrowRight, Recycle, Search, MessageSquare, Factory, Truck, BarChart3, MapPin, Package } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
