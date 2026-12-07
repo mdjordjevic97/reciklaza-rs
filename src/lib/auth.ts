@@ -75,7 +75,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user
       const publicPaths = ['/', '/prijava', '/registracija', '/verifikacija-emaila', '/zaboravljena-lozinka', '/resetuj-lozinku', '/cekanje-odobrenja']
-      const isPublic = publicPaths.includes(nextUrl.pathname)
+      const publicPrefixes = ['/oglasi', '/korisnici', '/profil', '/otkup', '/sakupljaci']
+      const isPublic = publicPaths.includes(nextUrl.pathname) || publicPrefixes.some(p => nextUrl.pathname.startsWith(p))
 
       if (!isLoggedIn && !isPublic) {
         return Response.redirect(new URL(`/prijava?callbackUrl=${nextUrl.pathname}`, nextUrl.origin))
