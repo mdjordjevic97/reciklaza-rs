@@ -65,7 +65,10 @@ export async function POST(request: Request) {
 
     const body = await request.json()
     const parsed = listingSchema.safeParse(body)
-    if (!parsed.success) return NextResponse.json({ error: 'Nevažeći podaci.', details: parsed.error.flatten() }, { status: 400 })
+    if (!parsed.success) {
+      console.error('Listing validation error:', JSON.stringify(parsed.error.flatten()))
+      return NextResponse.json({ error: 'Nevažeći podaci.', details: parsed.error.flatten() }, { status: 400 })
+    }
 
     const data = parsed.data
     const listing = await prisma.listing.create({
