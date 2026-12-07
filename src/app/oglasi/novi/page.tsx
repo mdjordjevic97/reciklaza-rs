@@ -13,7 +13,7 @@ import Button from '@/components/ui/Button'
 export default function NoviOglasPage() {
   const { data: session } = useSession()
   const router = useRouter()
-  const canPost = session?.user?.userType === 'GENERATOR' || session?.user?.userType === 'COLLECTOR'
+  const canPost = ['GENERATOR', 'COLLECTOR', 'SERVICE_PROVIDER'].includes(session?.user?.userType || '')
 
   if (session && !canPost) {
     return (
