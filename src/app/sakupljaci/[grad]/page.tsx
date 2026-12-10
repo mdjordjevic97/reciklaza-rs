@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { MapPin, ChevronRight, ShieldCheck } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import AdBannerSlot from '@/components/ads/AdBannerSlot'
 import { prisma } from '@/lib/prisma'
 import { cities, materials } from '@/lib/seo-data'
 
@@ -61,6 +62,7 @@ export default async function SakupljaciPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
+      <AdBannerSlot position="TOP" />
       <main className="flex-1">
         <div className="bg-gradient-to-r from-primary-800 to-primary-600 py-10 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
